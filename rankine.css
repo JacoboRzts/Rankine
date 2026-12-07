@@ -1,0 +1,262 @@
+/* Rankine cycle bench rig styles: light & dark themes, cavities, selection, fallback, controls */
+
+.rk-stage {
+  position: relative;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.rk-stage:focus-visible {
+  outline: 1px solid var(--anatomy-muted);
+  outline-offset: 6px;
+}
+
+.rk-stage > svg,
+.rk-stage > canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rk-stage > .rk-layer {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  pointer-events: none;
+}
+
+.rk-front {
+  pointer-events: none;
+}
+
+.rk-front .it,
+.rk-back .it {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+
+.rk-stage[data-gl] .rk-fallback {
+  display: none;
+}
+
+/* Dark theme WebGL canvas uses screen blend; light theme uses normal premultiplied ink */
+.iso[data-theme="dark"] .rk-gl,
+.iso:not([data-theme]) .rk-gl {
+  mix-blend-mode: screen;
+}
+
+.iso[data-theme="light"] .rk-gl {
+  mix-blend-mode: normal;
+}
+
+/* Cavities: firebox interior, sight glass interior, turbine stator cavity */
+.rk-cavity {
+  --anatomy-paper: #524c47;
+  --anatomy-face: #5a544e;
+  --anatomy-top: #655e57;
+  --anatomy-shade-0: #3d3834;
+  --anatomy-shade-1: #47413c;
+  --anatomy-shade-2: #524b46;
+  --anatomy-shade-3: #5d5650;
+  --anatomy-line-hi: #a9a299;
+  --anatomy-line-mid: #867f77;
+  --anatomy-line-lo: #6c665f;
+  --anatomy-line-faint: #57514b;
+}
+
+.iso[data-theme="dark"] .rk-cavity {
+  --anatomy-paper: #161514;
+  --anatomy-face: #1c1a18;
+  --anatomy-top: #23201d;
+  --anatomy-shade-0: #11100f;
+  --anatomy-shade-1: #161413;
+  --anatomy-shade-2: #1c1917;
+  --anatomy-shade-3: #221f1c;
+  --anatomy-line-hi: #7a736b;
+  --anatomy-line-mid: #55504a;
+  --anatomy-line-lo: #3c3834;
+  --anatomy-line-faint: #292623;
+}
+
+/* Firebox cavity warms live with --rk-fire (0..1) */
+.rk-firebox-cav {
+  --anatomy-paper: color-mix(in srgb, #4a433d, #c9581a calc(var(--rk-fire, 0) * 32%));
+  --anatomy-shade-0: color-mix(in srgb, #38332f, #96390c calc(var(--rk-fire, 0) * 28%));
+  --anatomy-shade-1: color-mix(in srgb, #423c37, #ad4512 calc(var(--rk-fire, 0) * 30%));
+  --anatomy-shade-2: color-mix(in srgb, #4d4640, #c4541a calc(var(--rk-fire, 0) * 32%));
+  --anatomy-shade-3: color-mix(in srgb, #585049, #d66524 calc(var(--rk-fire, 0) * 35%));
+}
+
+.iso[data-theme="dark"] .rk-firebox-cav {
+  --anatomy-paper: color-mix(in srgb, #141210, #782c08 calc(var(--rk-fire, 0) * 45%));
+  --anatomy-shade-0: color-mix(in srgb, #0f0d0c, #5c1e04 calc(var(--rk-fire, 0) * 40%));
+  --anatomy-shade-1: color-mix(in srgb, #141210, #702607 calc(var(--rk-fire, 0) * 44%));
+  --anatomy-shade-2: color-mix(in srgb, #1a1715, #8a310b calc(var(--rk-fire, 0) * 48%));
+  --anatomy-shade-3: color-mix(in srgb, #211d1a, #a33e10 calc(var(--rk-fire, 0) * 50%));
+}
+
+/* SVG fallback flame & sight glass water (shown only when WebGL is absent) */
+.rk-fb-flame-outer {
+  fill: #d95a16;
+  opacity: calc(var(--rk-fire, 0) * 0.85);
+}
+
+.rk-fb-flame-core {
+  fill: #f7b844;
+  opacity: calc(var(--rk-fire, 0) * 0.92);
+}
+
+.iso[data-theme="dark"] .rk-fb-flame-outer {
+  fill: #ff6e24;
+}
+
+.iso[data-theme="dark"] .rk-fb-flame-core {
+  fill: #ffe28a;
+}
+
+.rk-fb-water {
+  fill: #4e88b4;
+  opacity: 0.78;
+}
+
+.iso[data-theme="dark"] .rk-fb-water {
+  fill: #5ca8e0;
+  opacity: 0.72;
+}
+
+/* Selection & focus highlighting across both back and front SVGs */
+.rk-stage[data-focus] .it:not([data-on]) {
+  opacity: 0.45;
+  transition: opacity 220ms ease;
+}
+
+.rk-stage .it[data-on] .iso-edge {
+  stroke: var(--anatomy-lit);
+}
+
+.rk-stage .it[data-on] .iso-top {
+  fill: color-mix(in srgb, var(--anatomy-top), var(--anatomy-lit) 18%);
+}
+
+.rk-stage .it[data-on] .tb-edges {
+  stroke: var(--anatomy-lit);
+}
+
+.rk-stage .it[data-on] .iso-line[data-tone="hi"],
+.rk-stage .it[data-on] .iso-line[data-tone="mid"] {
+  stroke: var(--anatomy-lit);
+}
+
+/* Card bottom controls bar */
+.rk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--anatomy-rule);
+  font-size: 12px;
+  color: var(--anatomy-muted);
+}
+
+.rk-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--anatomy-rule);
+  background: transparent;
+  color: var(--anatomy-ink);
+  font: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.rk-btn:hover {
+  border-color: var(--anatomy-muted);
+}
+
+.rk-btn[data-active="true"] {
+  border-color: var(--anatomy-lit);
+  color: var(--anatomy-lit);
+}
+
+.rk-lamp {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--anatomy-muted);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.rk-btn[data-active="true"] .rk-lamp {
+  background: var(--anatomy-lit);
+}
+
+.rk-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--anatomy-muted);
+}
+
+.rk-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Stage selector pills in legend */
+.rk-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rk-part {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--anatomy-rule);
+  background: transparent;
+  color: var(--anatomy-muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.rk-part:hover {
+  border-color: var(--anatomy-muted);
+  color: var(--anatomy-ink);
+}
+
+.rk-part[data-on="true"] {
+  border-color: var(--anatomy-lit);
+  color: var(--anatomy-lit);
+}
+
+.rk-num {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Phone responsiveness */
+@media (max-width: 520px) {
+  .rk-stage {
+    overflow: hidden;
+  }
+  .rk-hint {
+    display: none;
+  }
+}
